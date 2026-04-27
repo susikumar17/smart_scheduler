@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        .header {
+            background: #4e73df;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f2f2f2;
+        }
+
+        .cancel-btn {
+            background: #e74a3b;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4e73df;
+            font-weight: bold;
+        }
+
+        .total {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    🛠 Admin Panel - Smart Scheduler
+</div>
+
+<div class="container">
+
+    <h2>📅 Appointment History</h2>
+
+    <div class="total">
+        Total Appointments: {{ appointments|length }}
+    </div>
+
+    <table>
+
+        <!-- ✅ TABLE HEADER (IMPORTANT FIX) -->
+
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+
+        <!-- ✅ DATA ROWS -->
+
+        {% for appointment in appointments %}
+        <tr>
+
+            <td>{{ appointment[0] }}</td> <!-- ID -->
+
+            <td>{{ appointment[1] }}</td> <!-- User -->
+
+            <td>{{ appointment[2] }}</td> <!-- Doctor -->
+
+            <td>{{ appointment[3] }}</td> <!-- Date -->
+
+            <td>{{ appointment[4] }}</td> <!-- Time -->
+
+            <td>
+                <a href="/cancel/{{ appointment[0] }}"
+                   class="cancel-btn"
+                   onclick="return confirm('Cancel appointment?');">
+                   Cancel
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/home" class="back-link">
+        ⬅ Back to Chat
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor List</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div style="display:flex; height:100vh;">
+
+    <!-- SIDEBAR -->
+    <div style="
+        width:220px;
+        background:#4e73df;
+        color:white;
+        padding:20px;
+        display:flex;
+        flex-direction:column;
+    ">
+
+        <h3 style="margin-bottom:30px;">🛠 Admin</h3>
+
+        <a href="/admin" style="color:white; text-decoration:none; margin-bottom:15px;">
+            📅 Appointments
+        </a>
+
+        <a href="/doctors" style="color:white; text-decoration:none; margin-bottom:15px;">
+            👨‍⚕ Doctor List
+        </a>
+
+        <div style="margin-top:auto;">
+            <a href="/logout" style="color:white; text-decoration:none;">
+                🚪 Logout
+            </a>
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div style="flex:1; padding:20px;">
+
+        <div class="container mt-4">
+
+            <h3>Doctor List</h3>
+
+            <table class="table table-bordered mt-3">
+
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Available Time</th>
+                </tr>
+
+                {% for doc in doctors %}
+                <tr>
+                    <td>{{ doc[0] }}</td>
+                    <td>09:00 AM - 06:00 PM</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

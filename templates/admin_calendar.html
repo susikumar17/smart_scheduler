@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Calendar</title>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">
+🛠 Admin Appointment Calendar
+</h2>
+
+<div id="calendar"></div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+
+var calendarEl = document.getElementById('calendar');
+
+fetch("/get_admin_calendar_events")
+
+.then(res => res.json())
+
+.then(events => {
+
+var calendar = new FullCalendar.Calendar(calendarEl, {
+
+initialView: 'dayGridMonth',
+
+height: 650,
+
+events: events
+
+});
+
+calendar.render();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

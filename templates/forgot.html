@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password | Smart Scheduler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap 5 CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.forgot-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    color: white;
+}
+
+.forgot-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.form-control {
+    border-radius: 10px;
+    border: none;
+    padding: 12px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border: 2px solid #fff;
+}
+
+.btn-reset {
+    background-color: white;
+    color: #4e73df;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.btn-reset:hover {
+    background-color: #f8f9fc;
+    transform: scale(1.03);
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.back-link a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="forgot-card">
+
+<h2>🔑 Reset Password</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+<input type="email"
+class="form-control"
+name="email"
+placeholder="Enter Your Email"
+required>
+</div>
+
+<div class="mb-3">
+<input type="password"
+class="form-control"
+name="password"
+placeholder="Enter New Password"
+required>
+</div>
+
+<div class="d-grid">
+<button type="submit"
+class="btn btn-reset">
+Reset Password
+</button>
+</div>
+
+</form>
+
+<div class="back-link">
+<a href="/login">⬅ Back to Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

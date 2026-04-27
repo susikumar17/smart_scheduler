@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin - Appointments</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 220px;
+            background: #4e73df;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Layout */
+
+        .main-wrapper {
+            display: flex;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Container */
+
+        .container {
+            width: 95%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Table */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f2f2f2;
+        }
+
+        /* Buttons */
+
+        .cancel-btn {
+            background: #e74a3b;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Total */
+
+        .total {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h3 style="margin-bottom:30px;">🛠 Admin</h3>
+
+        <a href="/admin">
+            📅 Appointments
+        </a>
+
+        <!-- Only use this if /doctors route exists -->
+        <a href="/doctors">
+            👨‍⚕ Doctor List
+        </a>
+
+        <div style="margin-top:auto;">
+
+            <a href="/logout">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content">
+
+        <div class="container">
+
+            <h2>📅 Appointment History</h2>
+
+            <div class="total">
+                Total Appointments: {{ appointments|length }}
+            </div>
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Doctor</th>
+                    <th>Slot</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+
+                {% if appointments %}
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+
+                        <td>{{ appointment[0] }}</td>
+                        <td>{{ appointment[1] }}</td>
+                        <td>{{ appointment[2] }}</td>
+                        <td>{{ appointment[3] }}</td>
+                        <td>{{ appointment[4] }}</td>
+
+                        <td>
+
+                            <a href="/cancel/{{ appointment[0] }}"
+                               class="cancel-btn"
+                               onclick="return confirm('Delete this appointment?');">
+
+                               Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No appointments found
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
